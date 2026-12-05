@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const recentPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const recentNotes = (await getCollection('notes'))
+  .sort((a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf())
+  .slice(0, 4);
+---
+
+<BaseLayout title="Avinash — Engineer & Writer" description="Personal site, technical blog, and digital garden.">
+  <section class="space-y-4 border-b border-neutral-200 pb-10 dark:border-neutral-800">
+    <h1 class="text-3xl font-bold tracking-tight">Hi, I'm Avinash.</h1>
+    <p class="text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Software & data engineer writing about distributed systems, developer tooling, and architecture.
+      Here you'll find long-form <a href="/blog" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">blog posts</a> and shorter <a href="/notes" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">digital garden notes</a>.
+    </p>
+  </section>
+
+  <section class="mt-10 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold tracking-tight">Recent Blog Posts</h2>
+      <a href="/blog" class="text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
+        All posts →
+      </a>
+    </div>
+    <ul class="space-y-4">
+      {recentPosts.map((post) => (
+        <li class="group">
+          <a href={`/blog/${post.slug}`} class="block rounded-lg border border-neutral-200 p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-medium group-hover:underline">{post.data.title}</h3>
+              <time class="shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
+                {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              </time>
+            </div>
+            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{post.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-10 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold tracking-tight">Recent Notes</h2>
+      <a href="/notes" class="text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
+        All notes →
+      </a>
+    </div>
+    <ul class="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+      {recentNotes.map((note) => (
+        <li>
+          <a href={`/notes/${note.slug}`} class="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-neutral-50 dark:hover:bg-neutral-900">
+            <div class="flex items-center gap-2.5">
+              <span class="rounded bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                {note.data.topic}
+              </span>
+              <span class="text-sm font-medium">{note.data.title}</span>
+            </div>
+            <span class="shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
+              {note.data.status}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

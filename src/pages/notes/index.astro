@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf()
+);
+---
+
+<BaseLayout title="Notes — av1nash" description="Digital garden entries, paper takeaways, and quick code snippets.">
+  <div class="space-y-2 border-b border-neutral-200 pb-6 dark:border-neutral-800">
+    <h1 class="text-3xl font-bold tracking-tight">Notes</h1>
+    <p class="text-sm text-neutral-600 dark:text-neutral-400">
+      Digital garden entries, paper takeaways, and quick code snippets.
+    </p>
+  </div>
+
+  <ul class="mt-8 divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+    {notes.map((note) => (
+      <li>
+        <a href={`/notes/${note.slug}`} class="flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-neutral-50 dark:hover:bg-neutral-900">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                {note.data.topic}
+              </span>
+              <span class="rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                {note.data.status}
+              </span>
+            </div>
+            <h2 class="font-medium">{note.data.title}</h2>
+          </div>
+          <time class="shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
+            {note.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
