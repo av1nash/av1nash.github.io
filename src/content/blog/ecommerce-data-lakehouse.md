@@ -1,5 +1,5 @@
 ---
-title: "Building an Ecommerce Data Lakehouse: A Step-by-Step Tutorial"
+title: "Building an e-commerce Data Lakehouse: A Step-by-Step Tutorial"
 description: "A Step-by-Step Tutorial to create a data lakehouse"
 pubDate: 2026-08-16
 tags: ["data engineering", "lakehouse"]

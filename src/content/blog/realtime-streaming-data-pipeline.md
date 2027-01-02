@@ -1,12 +1,9 @@
 ---
-title: "Building a Real-Time Streaming Data Pipeline"
-description: "A Step-by-Step Tutorial to create a data lakehouse"
+title: "Build a Real-Time AI Streaming Pipeline with Redpanda, Quix Streams, Neutrino-2 & DuckDB"
+description: "A hands-on, Docker-based tutorial showing how to process support tickets in real time—combining deterministic SLA rules, local LLM triage with dead-letter queue (DLQ) error handling, and live SQL analytics in DuckDB."
 pubDate: 2027-01-01
 tags: ["data engineering", "streaming data pipeline", "llm"]
 ---
-
-# Beginner's Guide: Building a Real-Time Streaming Data Pipeline with Redpanda, Quix Streams, Neutrino-2, and DuckDB
-
 Modern applications generate events continuously—user signups, payments, clicks, and support tickets. Instead of waiting until midnight to process them in a giant batch job, **streaming pipelines** process each event the moment it arrives.
 
 In this tutorial, you will learn the core concepts behind event-driven streaming, understand how this repository's pipeline fits together, and run a complete local demo that combines:
